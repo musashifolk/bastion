@@ -1,4 +1,5 @@
 import docker
+import os
 from datetime import datetime, timezone, timedelta
 from rules.trivy_check import run_trivy_scan
 
@@ -44,7 +45,6 @@ def run_baseline_checks(container):
         "detail": f"restart_policy='{restart}'"
     })
 
-    import os
     allowed_ports = set(os.environ.get("ALLOWED_PORTS", "80,443").split(","))
     ports = config.get("PortBindings") or {}
     risky = [p for p in ports if p.split("/")[0] not in allowed_ports]
