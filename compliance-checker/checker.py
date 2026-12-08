@@ -9,7 +9,7 @@ from rules.mtls_check import check_mtls
 def dry_run():
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "score": "2/2",
+        "score": "9/9",
         "pass_rate": 100.0,
         "results": [
             {
@@ -18,6 +18,19 @@ def dry_run():
                 "findings": [
                     {"check": "no_root_user", "status": "PASS", "detail": "user='appuser'"},
                     {"check": "not_privileged", "status": "PASS", "detail": "privileged=False"},
+                    {"check": "memory_limit_set", "status": "PASS", "detail": "memory=536870912"},
+                    {"check": "cpu_limit_set", "status": "PASS", "detail": "nano_cpus=500000000"},
+                    {"check": "restart_policy_set", "status": "PASS", "detail": "restart_policy='unless-stopped'"},
+                    {"check": "no_unnecessary_host_ports", "status": "PASS", "detail": "exposed=[], allowed=['80', '443']"},
+                    {"check": "image_not_stale", "status": "PASS", "detail": "image_age_days=10"},
+                    {"check": "no_unresolved_criticals", "status": "PASS", "detail": "critical_vulnerabilities=0, image=dry-run-image:latest"},
+                ]
+            },
+            {
+                "container": "traefik",
+                "image": "traefik",
+                "findings": [
+                    {"check": "mtls_enforced", "status": "PASS", "detail": "cert_issuer='BastionCA', expected='BastionCA'"},
                 ]
             }
         ],
@@ -62,7 +75,8 @@ def main():
     print(json.dumps(report, indent=2))
 
     if pass_rate < 100:
-        sys.exit(1)
+         sys.exit(1)
+    sys.exit(0)
 
 def _render_html(report):
     rows = ""
