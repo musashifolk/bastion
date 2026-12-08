@@ -17,6 +17,10 @@ def _verify_tls_cert():
     try:
         ctx = ssl.create_default_context()
         ctx.check_hostname = False
+        # NOTE: cert verification is intentionally disabled here.
+        # This check reads the cert issuer to confirm step-ca signed it,
+        # not to verify the full trust chain. For full trust verification,
+        # load the BastionCA root cert via ctx.load_verify_locations().
         ctx.verify_mode = ssl.CERT_NONE
 
         with ctx.wrap_socket(
