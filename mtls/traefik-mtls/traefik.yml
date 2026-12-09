@@ -37,11 +37,3 @@ certificatesResolvers:
 
 log:
   level: INFO
-
-tls:
-  options:
-    mtls:
-      clientAuth:
-        caFiles:
-          - /certs/root_ca.crt
-        clientAuthType: RequireAndVerifyClientCert
