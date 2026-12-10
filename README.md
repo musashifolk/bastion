@@ -8,22 +8,25 @@ CI runs on every push. If the compliance score drops, the pipeline fails.
 
 ---
 
-## Quick Start
-
-```bash
 # 1. Clone the repo
-git clone https://github.com/musashifolk/bastion
-cd bastion
+git clone https://github.com/musashifolk/Bastion
+cd Bastion
 
-# 2. Start the internal CA
+# 2. Install dependencies
+make install
+
+# 3. Set your homelab IP for the CA
+cp pki/step-ca/.env.example pki/step-ca/.env
+# edit pki/step-ca/.env and set HOMELAB_IP
+
+# 4. Start the internal CA
 make up-pki
 
-# 3. Run the compliance checker
+# 5. Run the compliance checker
 make check
 
-# 4. View the report
+# 6. View the report
 make report
-```
 
 > Run Parts 2 and 3 in order. The mTLS check will FAIL until step-ca is running and Traefik is configured with certs from it.
 
@@ -68,7 +71,7 @@ make up-pki
 
 Traefik enforces mutual TLS on all internal service routes using certificates issued by step-ca. Every service (Grafana, Prometheus, Portainer) requires a client cert signed by BastionCA. Unauthenticated requests are rejected at the proxy layer.
 
-See [`mtls/README.md`](mtls/README.MD) for setup details.
+See [`mtls/README.md`](mtls/README.md) for setup details.
 
 ---
 

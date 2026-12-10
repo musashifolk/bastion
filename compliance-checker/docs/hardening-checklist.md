@@ -12,6 +12,7 @@ Work through this before running the compliance checker. Every item here maps to
 - [ ] Every container has `restart: unless-stopped`
 - [ ] Prometheus port 9090 not bound to host — remove from `ports:` in compose
 - [ ] All images pulled or rebuilt within last 90 days
+- [ ] Only ports 80 and 443 bound on the host. To allow others, set `ALLOWED_PORTS` (comma-separated) when running the checker, e.g. `ALLOWED_PORTS=80,443,8443 make check`
 
 ## Vulnerability Scanning
 
@@ -27,3 +28,4 @@ Work through this before running the compliance checker. Every item here maps to
 - [ ] All internal services on `traefik_default` network
 - [ ] Traefik restarted and serving certs from step-ca
 - [ ] Re-run compliance checker — `mtls_enforced` check passes
+- [ ] `HOMELAB_IP` set in `pki/step-ca/.env` (copy from `.env.example`)

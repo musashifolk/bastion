@@ -7,7 +7,7 @@ services:
       - step-ca-data:/home/step
     environment:
       - DOCKER_STEPCA_INIT_NAME=BastionCA
-      - DOCKER_STEPCA_INIT_DNS_NAMES=localhost,step-ca,192.168.1.38
+      - DOCKER_STEPCA_INIT_DNS_NAMES=localhost,step-ca,${HOMELAB_IP:?set HOMELAB_IP in pki/step-ca/.env}
       - DOCKER_STEPCA_INIT_PROVISIONER_NAME=admin
       - DOCKER_STEPCA_INIT_ACME=true
     networks:
