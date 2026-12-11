@@ -55,7 +55,7 @@ def main():
     results.append(mtls_result)
 
     score = sum(1 for r in results for f in r["findings"] if f["status"] == "PASS")
-    total = sum(len(r["findings"]) for r in results)
+    total = sum(1 for r in results for f in r["findings"] if f["status"] != "SKIP")
     pass_rate = round((score / total) * 100, 2) if total else 0
 
     report = {

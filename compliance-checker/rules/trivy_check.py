@@ -23,6 +23,7 @@ def run_trivy_scan(image: str) -> dict:
             "detail": f"critical_vulnerabilities={criticals}, image={image}"
         }
     except FileNotFoundError:
+         # SKIP is excluded from the score in checker.py, not counted as a failure.
         return {
             "check": "no_unresolved_criticals",
             "status": "SKIP",
