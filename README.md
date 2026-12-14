@@ -22,8 +22,9 @@ cp pki/step-ca/.env.example pki/step-ca/.env
 # 4. Start the internal CA
 make up-pki
 
-# 5. Run the compliance checker
-make check
+# 5. Export the root CA and run the compliance checker
+docker cp step-ca:/home/step/certs/root_ca.crt ~/bastion-root_ca.crt
+BASTION_ROOT_CA=$HOME/bastion-root_ca.crt make check
 
 # 6. View the report
 make report
