@@ -29,3 +29,4 @@ Work through this before running the compliance checker. Every item here maps to
 - [ ] Traefik restarted and serving certs from step-ca
 - [ ] Re-run compliance checker — `mtls_enforced` check passes
 - [ ] `HOMELAB_IP` set in `pki/step-ca/.env` (copy from `.env.example`)
+- [ ] BastionCA root cert copied to the host, and `BASTION_ROOT_CA` set to its absolute path when running the checker
