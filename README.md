@@ -47,7 +47,7 @@ Checks every running container for:
 | `no_unnecessary_host_ports` | Only ports 80 and 443 allowed on host |
 | `image_not_stale` | Image must not be older than 90 days |
 | `no_unresolved_criticals` | No CRITICAL CVEs via Trivy |
-| `mtls_enforced` | Traefik must present a cert signed by BastionCA |
+| `mtls_enforced` | Traefik's cert must chain to the BastionCA root (`BASTION_ROOT_CA`) and a request with no client cert must be rejected |
 
 Outputs `reports/report.json` for CI and `reports/report.html` for human review.
 
